@@ -2,10 +2,12 @@ import Box from "@mui/material/Box";
 import Modal from "@mui/material/Modal";
 import Button from "@mui/material/Button";
 import Hearder from "./Header";
-import { useContext } from "react";
+import { useContext, useReducer } from "react";
 import { TaskContext } from "../Context/TaskContext";
 import Typography from "@mui/material/Typography";
-export default function DeleteModal({ id, isOpen, handleClose }) {
+import { useToast } from "../Context/ToastContext";
+import Reducer from "../Reducers/TaskReducer";
+export default function DeleteModal({ task, isOpen, handleClose }) {
   const style = {
     position: "absolute",
     top: "50%",
@@ -18,13 +20,22 @@ export default function DeleteModal({ id, isOpen, handleClose }) {
     p: 4,
   };
   let { tasks, setTasks } = useContext(TaskContext);
+  let { showHideToast } = useToast();
+  let [tasks2, dispatch] = useReducer(Reducer, []);
 
   function handleDeleteTask(id) {
-    let updatedTasks = tasks.filter((task) => {
-      return task.id !== id;
+    // let updatedTasks = tasks.filter((task) => {
+    //   return task.id !== id;
+    // });
+    // setTasks(updatedTasks);
+    // localStorage.setItem("todos", JSON.stringify(updatedTasks));
+    dispatch({
+      type: "deleted",
+      payload: {
+        id: id,
+      },
     });
-    setTasks(updatedTasks);
-    localStorage.setItem("todos", JSON.stringify(updatedTasks));
+    showHideToast("تم الحذف بنجاح");
   }
   return (
     <Modal
@@ -51,7 +62,7 @@ export default function DeleteModal({ id, isOpen, handleClose }) {
         <Button
           variant="contained"
           onClick={() => {
-            handleDeleteTask(id);
+            handleDeleteTask(task.id);
             handleClose();
           }}
           sx={{

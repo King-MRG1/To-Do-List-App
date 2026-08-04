@@ -2,11 +2,15 @@ import Container from "@mui/material/Container";
 import Grid from "@mui/material/Grid";
 import Button from "@mui/material/Button";
 import Typography from "@mui/material/Typography";
-import { useState, useContext } from "react";
+import { useState, useContext, useReducer } from "react";
 import { TaskContext } from "../Context/TaskContext";
+import { useToast } from "../Context/ToastContext";
+import Reducer from "../Reducers/TaskReducer";
 export default function Footer() {
   let [title, setTitle] = useState("");
   let { tasks, setTasks } = useContext(TaskContext);
+  let { showHideToast } = useToast();
+  let [tasks2, dispatch] = useReducer(Reducer, []);
 
   let handleSubmit = () => {
     if (!title.trim()) return;
@@ -15,14 +19,13 @@ export default function Footer() {
   };
 
   function handleAddTask(title) {
-    let newTask = {
-      id: crypto.randomUUID(),
-      title: title,
-      isDone: false,
-    };
-    let updatedTasks = [...tasks, newTask];
-    setTasks(updatedTasks);
-    localStorage.setItem("todos", JSON.stringify(updatedTasks));
+    dispatch({
+      type: "added",
+      payload: {
+        newTitle: title,
+      },
+    });
+    showHideToast("تمت اضافة مهمة جديدة");
   }
 
   return (

@@ -3,10 +3,12 @@ import Modal from "@mui/material/Modal";
 import TextField from "@mui/material/TextField";
 import Button from "@mui/material/Button";
 import Hearder from "./Header";
-import { useContext, useState } from "react";
+import { useContext, useReducer, useState } from "react";
 import { TaskContext } from "../Context/TaskContext";
 import Typography from "@mui/material/Typography";
-export default function EditModal({ id, isOpen, handleClose }) {
+import { useToast } from "../Context/ToastContext";
+import Reducer from "../Reducers/TaskReducer";
+export default function EditModal({ task, isOpen, handleClose }) {
   const style = {
     position: "absolute",
     top: "50%",
@@ -26,6 +28,8 @@ export default function EditModal({ id, isOpen, handleClose }) {
   let [title, setTitle] = useState("");
   let [description, setDescription] = useState("");
   let { tasks, setTasks } = useContext(TaskContext);
+  let { showHideToast } = useToast();
+  let [tasks2, dispatch] = useReducer(Reducer, []);
 
   function handleSubmit(id) {
     if (!title.trim() && !description.trim()) return handleClose();
@@ -36,14 +40,11 @@ export default function EditModal({ id, isOpen, handleClose }) {
   }
 
   function handleUpdateTask(id, title, description) {
-    let updatedTasks = tasks.map((task) => {
-      if (task.id == id) {
-        let updateTask = { ...task, title: title, description: description };
-        return updateTask;
-      } else return task;
+    dispatch({
+      type: "updated",
+      payload: { id: id, updatedTitle: title, updatedDescription: description },
     });
-    setTasks(updatedTasks);
-    localStorage.setItem("todos", JSON.stringify(updatedTasks));
+    showHideToast("تم التعديل بنجاح");
   }
 
   return (
@@ -95,7 +96,7 @@ export default function EditModal({ id, isOpen, handleClose }) {
         </Button>
         <Button
           variant="contained"
-          onClick={() => handleSubmit(id)}
+          onClick={() => handleSubmit(task.id)}
           sx={{
             backgroundColor: "primary.Button",
             height: "50px",

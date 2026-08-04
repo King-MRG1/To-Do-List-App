@@ -74,9 +74,9 @@ export default function Task({ task, onToggle }) {
           </Grid>
         </Grid>
       </Box>
-      <EditModal id={task.id} isOpen={openEdit} handleClose={handleEditClose} />
+      <EditModal task={task} isOpen={openEdit} handleClose={handleEditClose} />
       <DeleteModal
-        id={task.id}
+        task={task}
         isOpen={openDelete}
         handleClose={handleDeleteClose}
       />
