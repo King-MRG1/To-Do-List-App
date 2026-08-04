@@ -3,11 +3,10 @@ import Modal from "@mui/material/Modal";
 import TextField from "@mui/material/TextField";
 import Button from "@mui/material/Button";
 import Hearder from "./Header";
-import { useContext, useReducer, useState } from "react";
+import { useContext, useState } from "react";
 import { TaskContext } from "../Context/TaskContext";
 import Typography from "@mui/material/Typography";
 import { useToast } from "../Context/ToastContext";
-import Reducer from "../Reducers/TaskReducer";
 export default function EditModal({ task, isOpen, handleClose }) {
   const style = {
     position: "absolute",
@@ -27,9 +26,8 @@ export default function EditModal({ task, isOpen, handleClose }) {
   };
   let [title, setTitle] = useState("");
   let [description, setDescription] = useState("");
-  let { tasks, setTasks } = useContext(TaskContext);
+  let { tasks, dispatch } = useContext(TaskContext);
   let { showHideToast } = useToast();
-  let [tasks2, dispatch] = useReducer(Reducer, []);
 
   function handleSubmit(id) {
     if (!title.trim() && !description.trim()) return handleClose();

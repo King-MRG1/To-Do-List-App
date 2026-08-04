@@ -3,7 +3,7 @@ import { grey, lightBlue, red } from "@mui/material/colors";
 import { createTheme, ThemeProvider } from "@mui/material/styles";
 import { TaskContext } from "./Context/TaskContext";
 import { ToastProvider } from "./Context/ToastContext";
-import { useState, useContext, useEffect, useReducer } from "react";
+import { useEffect, useReducer } from "react";
 import TodoList from "./TodoListComponents/TodoList";
 import Reducer from "./Reducers/TaskReducer";
 function App() {
@@ -23,9 +23,9 @@ function App() {
     },
   });
 
-  let tasksContext = useContext(TaskContext);
-  let [tasks, setTasks] = useState(tasksContext);
-  let [tasks2, dispatch] = useReducer(Reducer, []);
+  // let tasksContext = useContext(TaskContext);
+  // let [tasks, setTasks] = useState(tasksContext);
+  let [tasks, dispatch] = useReducer(Reducer, []);
 
   useEffect(() => {
     dispatch({ type: "get" });
@@ -37,7 +37,7 @@ function App() {
         <TaskContext.Provider
           value={{
             tasks,
-            setTasks,
+            dispatch,
           }}
         >
           <TodoList />

@@ -3,16 +3,12 @@ import { useContext } from "react";
 import { TaskContext } from "../Context/TaskContext";
 import { useToast } from "../Context/ToastContext";
 export default function TasksList({ state }) {
-  let { tasks, setTasks } = useContext(TaskContext);
+  let { tasks, dispatch } = useContext(TaskContext);
   let { showHideToast } = useToast();
 
   function handleToggleTask(taskId) {
-    let currentTasks = [...tasks];
-    let updatedTasks = currentTasks.map((task) =>
-      task.id == taskId ? { ...task, isDone: !task.isDone } : task,
-    );
-    setTasks(updatedTasks);
-    localStorage.setItem("todos", JSON.stringify(updatedTasks));
+    dispatch({ type: "checked", payload: { id: taskId } });
+
     showHideToast("تم التعديل بنجاح");
   }
 

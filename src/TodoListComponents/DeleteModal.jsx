@@ -2,11 +2,11 @@ import Box from "@mui/material/Box";
 import Modal from "@mui/material/Modal";
 import Button from "@mui/material/Button";
 import Hearder from "./Header";
-import { useContext, useReducer } from "react";
+import { useContext } from "react";
 import { TaskContext } from "../Context/TaskContext";
 import Typography from "@mui/material/Typography";
 import { useToast } from "../Context/ToastContext";
-import Reducer from "../Reducers/TaskReducer";
+
 export default function DeleteModal({ task, isOpen, handleClose }) {
   const style = {
     position: "absolute",
@@ -19,16 +19,10 @@ export default function DeleteModal({ task, isOpen, handleClose }) {
     boxShadow: 24,
     p: 4,
   };
-  let { tasks, setTasks } = useContext(TaskContext);
+  let { tasks, dispatch } = useContext(TaskContext);
   let { showHideToast } = useToast();
-  let [tasks2, dispatch] = useReducer(Reducer, []);
 
   function handleDeleteTask(id) {
-    // let updatedTasks = tasks.filter((task) => {
-    //   return task.id !== id;
-    // });
-    // setTasks(updatedTasks);
-    // localStorage.setItem("todos", JSON.stringify(updatedTasks));
     dispatch({
       type: "deleted",
       payload: {

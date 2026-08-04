@@ -1,5 +1,4 @@
 export default function Reducer(currentTasks, action) {
-  console.log(currentTasks);
   switch (action.type) {
     case "added": {
       let newTask = {
@@ -8,6 +7,13 @@ export default function Reducer(currentTasks, action) {
         isDone: false,
       };
       let updatedTasks = [...currentTasks, newTask];
+      localStorage.setItem("todos", JSON.stringify(updatedTasks));
+      return updatedTasks;
+    }
+    case "checked": {
+      let updatedTasks = currentTasks.map((task) =>
+        task.id == action.payload.id ? { ...task, isDone: !task.isDone } : task,
+      );
       localStorage.setItem("todos", JSON.stringify(updatedTasks));
       return updatedTasks;
     }
@@ -36,7 +42,7 @@ export default function Reducer(currentTasks, action) {
     case "get": {
       let StorageTodo = JSON.parse(localStorage.getItem("todos"));
       if (StorageTodo != null) return StorageTodo;
-      return;
+      return [];
     }
     default: {
       throw Error("Unknown Action: " + action.type);
